@@ -5,6 +5,7 @@ import uuid
 from langchain_core.embeddings import Embeddings
 from neo4j import AsyncSession
 
+from app.core.config import get_settings
 from app.core.llm import get_embeddings_model
 from app.repositories.document_repository import DocumentRepository
 from app.repositories.graph_repository import GraphRepository
@@ -113,16 +114,21 @@ class GraphService:
                     )
                     total_relationships += 1
 
-            if chunks:
+            active_embedding_model = get_settings().embedding_model
+            chunks_to_embed = [
+                c for c in chunks if c.get("embedding_model") != active_embedding_model
+            ]
+            if chunks_to_embed:
                 vectors = await self._get_embeddings().aembed_documents(
-                    [c["text"] for c in chunks]
+                    [c["text"] for c in chunks_to_embed]
                 )
                 await self._doc_repo.set_chunk_embeddings(
                     session,
                     [
                         {"chunk_id": chunk["id"], "embedding": vec}
-                        for chunk, vec in zip(chunks, vectors, strict=True)
+                        for chunk, vec in zip(chunks_to_embed, vectors, strict=True)
                     ],
+                    embedding_model=active_embedding_model,
                 )
 
             await self._doc_repo.update_status(

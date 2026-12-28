@@ -15,5 +15,9 @@ async def ask_question(
     session: AsyncSession = Depends(get_neo4j_session),
 ) -> ChatResponse:
     return await chat_service.answer_question(
-        session, payload.question, top_k=payload.top_k
+        session,
+        payload.question,
+        top_k=payload.top_k,
+        retrieval_mode=payload.retrieval_mode,
+        document_ids=payload.document_ids,
     )

@@ -51,15 +51,16 @@ class DocumentRepository:
         })
         WITH d
         UNWIND $chunks AS chunk
-        CREATE (c:Chunk {
-            id: chunk.id,
-            document_id: $document_id,
-            chunk_index: chunk.chunk_index,
-            text: chunk.text,
-            char_start: chunk.char_start,
-            char_end: chunk.char_end
-        })
-        CREATE (d)-[:HAS_CHUNK]->(c)
+        MERGE (c:Chunk {id: chunk.id})
+        ON CREATE SET
+            c.document_id = $document_id,
+            c.chunk_index = chunk.chunk_index,
+            c.text = chunk.text,
+            c.char_start = chunk.char_start,
+            c.char_end = chunk.char_end,
+            c.page_number = chunk.page_number,
+            c.created_at = datetime()
+        MERGE (d)-[:HAS_CHUNK]->(c)
         WITH DISTINCT d
         RETURN d {
             .id,
@@ -133,7 +134,9 @@ class DocumentRepository:
             .chunk_index,
             .text,
             .char_start,
-            .char_end
+            .char_end,
+            .page_number,
+            .embedding_model
         } AS chunk
         ORDER BY c.chunk_index ASC
         """
@@ -185,6 +188,7 @@ class DocumentRepository:
         self,
         session: AsyncSession,
         items: list[dict[str, Any]],
+        embedding_model: str = "",
     ) -> None:
         if not items:
             return
@@ -192,28 +196,46 @@ class DocumentRepository:
         UNWIND $items AS item
         MATCH (c:Chunk {id: item.chunk_id})
         CALL db.create.setNodeVectorProperty(c, 'embedding', item.embedding)
+        SET c.embedding_model = $embedding_model,
+            c.embedded_at = datetime()
         """
-        await session.run(query, items=items)
+        await session.run(query, items=items, embedding_model=embedding_model)
 
     async def vector_search_chunks(
         self,
         session: AsyncSession,
         query_embedding: list[float],
         top_k: int = 5,
+        similarity_threshold: float = 0.0,
+        document_ids: list[str] | None = None,
     ) -> list[dict[str, Any]]:
+        cleaned_doc_ids = [d for d in (document_ids or []) if d]
+        fetch_k = top_k * 4 if cleaned_doc_ids else top_k
+
         query = """
-        CALL db.index.vector.queryNodes('chunk_embedding_idx', $top_k, $embedding)
+        CALL db.index.vector.queryNodes('chunk_embedding_idx', $fetch_k, $embedding)
         YIELD node AS c, score
+        WHERE score >= $similarity_threshold
         MATCH (d:Document)-[:HAS_CHUNK]->(c)
+        WHERE size($document_ids) = 0 OR d.id IN $document_ids
         RETURN {
             chunk_id: c.id,
             document_id: d.id,
             filename: d.filename,
             chunk_index: c.chunk_index,
+            page_number: c.page_number,
             text: c.text,
             score: score
         } AS result
         ORDER BY result.score DESC
+        LIMIT $top_k
         """
-        res = await session.run(query, top_k=top_k, embedding=query_embedding)
+        res = await session.run(
+            query,
+            fetch_k=fetch_k,
+            top_k=top_k,
+            embedding=query_embedding,
+            similarity_threshold=similarity_threshold,
+            document_ids=cleaned_doc_ids,
+        )
         return [record["result"] async for record in res]

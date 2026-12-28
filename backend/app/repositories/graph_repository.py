@@ -373,24 +373,73 @@ class GraphRepository:
         return {"nodes": record["nodes"], "edges": record["edges"]}
 
     async def find_entities_and_facts_by_terms(
-        self, session: AsyncSession, terms: list[str], limit: int = 25
+        self,
+        session: AsyncSession,
+        terms: list[str],
+        limit: int = 25,
+        max_hops: int = 2,
+        document_ids: list[str] | None = None,
     ) -> list[dict[str, Any]]:
         cleaned_terms = [t.strip().lower() for t in terms if t.strip()]
         if not cleaned_terms:
             return []
 
-        query = """
+        hops = 1 if max_hops <= 1 else 2
+        cleaned_doc_ids = [d for d in (document_ids or []) if d]
+
+        query = f"""
         MATCH (e:Entity)
         WHERE ANY(term IN $terms WHERE e.normalized_name CONTAINS term OR term CONTAINS e.normalized_name)
-        MATCH (e)-[r]-(n:Entity)
-        WITH startNode(r) AS src, endNode(r) AS tgt, r
-        RETURN DISTINCT {
+        MATCH path = (e)-[*1..{hops}]-(n:Entity)
+        WHERE ALL(node IN nodes(path) WHERE node:Entity)
+        WITH relationships(path) AS rels
+        UNWIND range(0, size(rels) - 1) AS idx
+        WITH rels[idx] AS r, idx + 1 AS hop_distance
+        WHERE size($document_ids) = 0 OR r.document_id IN $document_ids
+        OPTIONAL MATCH (d:Document {{id: r.document_id}})
+        WITH startNode(r) AS src, endNode(r) AS tgt, r, d, min(hop_distance) AS hop_distance
+        RETURN DISTINCT {{
             source: src.name,
             relationship: type(r),
             target: tgt.name,
-            evidence: coalesce(r.evidence, '')
+            evidence: coalesce(r.evidence, ''),
+            document_id: coalesce(r.document_id, ''),
+            filename: coalesce(d.filename, ''),
+            hop_distance: hop_distance
+        }} AS fact
+        ORDER BY fact.hop_distance ASC
+        LIMIT $limit
+        """
+        res = await session.run(
+            query,
+            terms=cleaned_terms,
+            document_ids=cleaned_doc_ids,
+            limit=limit,
+        )
+        return [record["fact"] async for record in res]
+
+    async def get_overview_facts(
+        self,
+        session: AsyncSession,
+        limit: int = 25,
+        document_ids: list[str] | None = None,
+    ) -> list[dict[str, Any]]:
+        """Return representative graph facts when a question has no specific entity terms."""
+        cleaned_doc_ids = [d for d in (document_ids or []) if d]
+        query = """
+        MATCH (src:Entity)-[r]->(tgt:Entity)
+        WHERE size($document_ids) = 0 OR r.document_id IN $document_ids
+        OPTIONAL MATCH (d:Document {id: r.document_id})
+        RETURN {
+            source: src.name,
+            relationship: type(r),
+            target: tgt.name,
+            evidence: coalesce(r.evidence, ''),
+            document_id: coalesce(r.document_id, ''),
+            filename: coalesce(d.filename, ''),
+            hop_distance: 1
         } AS fact
         LIMIT $limit
         """
-        res = await session.run(query, terms=cleaned_terms, limit=limit)
+        res = await session.run(query, document_ids=cleaned_doc_ids, limit=limit)
         return [record["fact"] async for record in res]

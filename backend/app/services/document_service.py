@@ -11,8 +11,8 @@ from app.repositories.document_repository import DocumentRepository
 from app.schemas.document import DocumentListResponse, DocumentResponse, DocumentStatus
 from app.utils.text_processing import (
     SUPPORTED_EXTENSIONS,
-    chunk_text,
-    extract_text_from_bytes,
+    chunk_pages,
+    extract_pages_from_bytes,
 )
 
 logger = logging.getLogger(__name__)
@@ -64,8 +64,12 @@ class DocumentService:
                 f"Document already exists as '{existing['filename']}' (id: {existing['id']})."
             )
 
-        raw_text = extract_text_from_bytes(content, filename)
-        chunks = chunk_text(raw_text)
+        pages = extract_pages_from_bytes(content, filename)
+        chunks = chunk_pages(
+            pages,
+            chunk_size=settings.chunk_size,
+            chunk_overlap=settings.chunk_overlap,
+        )
         if not chunks:
             raise DocumentValidationError(
                 "No extractable text found in the uploaded document."
@@ -84,6 +88,7 @@ class DocumentService:
                 "text": c.text,
                 "char_start": c.char_start,
                 "char_end": c.char_end,
+                "page_number": c.page_number,
             }
             for c in chunks
         ]

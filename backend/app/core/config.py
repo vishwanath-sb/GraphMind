@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     backend_cors_origins: str = "http://localhost:5173"
     max_upload_size_mb: int = 20
     upload_dir: str = str(ROOT_DIR / "backend" / "uploads")
+    chunk_size: int = 1000
+    chunk_overlap: int = 150
+    vector_similarity_threshold: float = 0.0
+    hybrid_rrf_k: int = 60
 
     neo4j_uri: str = "bolt://localhost:7687"
     neo4j_user: str = "neo4j"

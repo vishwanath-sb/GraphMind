@@ -7,7 +7,14 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from neo4j import AsyncSession
 
 from app.core.llm import get_chat_model
-from app.schemas.chat import ChatResponse, GraphFact, SourceCitation
+from app.schemas.chat import (
+    ChatResponse,
+    GraphFact,
+    RetrievalMetadata,
+    RetrievalMode,
+    SourceCitation,
+)
+from app.services.hybrid_fusion import HybridContextFusionEngine
 from app.services.retrieval_service import RetrievalService
 
 logger = logging.getLogger(__name__)
@@ -16,12 +23,13 @@ QA_SYSTEM_PROMPT = """You are GraphMind, an AI assistant answering questions str
 
 RULES:
 1. Grounding: Answer ONLY using the provided Knowledge Graph Facts and Document Excerpts.
-2. Honesty: If the context does not contain enough information to answer the question, state that clearly instead of guessing.
-3. Clarity: Be concise, accurate, and mention supporting document filenames when relevant."""
+2. Distinction: Clearly distinguish explicit textual facts from multi-hop graph connections when relevant.
+3. Honesty: If the context does not contain enough information to answer the question, state that clearly instead of guessing.
+4. Citations: Mention supporting document filenames and page numbers when available."""
 
 
 class ChatService:
-    """Synthesizes grounded natural-language answers using Hybrid GraphRAG."""
+    """Synthesizes grounded natural-language answers using configurable retrieval modes."""
 
     def __init__(
         self,
@@ -37,11 +45,38 @@ class ChatService:
         return self._chat_model
 
     async def answer_question(
-        self, session: AsyncSession, question: str, top_k: int = 5
+        self,
+        session: AsyncSession,
+        question: str,
+        top_k: int = 5,
+        retrieval_mode: RetrievalMode = RetrievalMode.HYBRID,
+        document_ids: list[str] | None = None,
     ) -> ChatResponse:
-        graph_facts, citations = await self._retrieval.retrieve_context(
-            session, question, top_k=top_k
-        )
+        if hasattr(self._retrieval, "retrieve_hybrid") and callable(
+            getattr(self._retrieval, "retrieve_hybrid")
+        ):
+            fusion = await self._retrieval.retrieve_hybrid(
+                session,
+                question,
+                mode=retrieval_mode,
+                top_k=top_k,
+                document_ids=document_ids,
+            )
+            graph_facts = fusion.graph_results
+            citations = fusion.vector_results
+            context_text = fusion.formatted_context
+            metadata = RetrievalMetadata(**fusion.retrieval_metadata)
+        else:
+            graph_facts, citations = await self._retrieval.retrieve_context(
+                session, question, top_k=top_k
+            )
+            fusion = HybridContextFusionEngine().fuse(
+                question=question,
+                vector_results=citations,
+                graph_results=graph_facts,
+            )
+            context_text = fusion.formatted_context
+            metadata = RetrievalMetadata(**fusion.retrieval_metadata)
 
         if not graph_facts and not citations:
             answer = (
@@ -53,17 +88,16 @@ class ChatService:
             return ChatResponse(
                 question=question,
                 answer=answer,
+                retrieval_mode=retrieval_mode,
                 citations=[],
                 graph_facts=[],
+                retrieval_metadata=metadata,
             )
 
-        context_text = self._format_context(graph_facts, citations)
         ai_message = await self._get_chat_model().ainvoke(
             [
                 SystemMessage(content=QA_SYSTEM_PROMPT),
-                HumanMessage(
-                    content=f"Context:\n{context_text}\n\nQuestion: {question}"
-                ),
+                HumanMessage(content=context_text),
             ]
         )
         answer = _extract_text_content(ai_message.content)
@@ -72,30 +106,20 @@ class ChatService:
         return ChatResponse(
             question=question,
             answer=answer,
+            retrieval_mode=retrieval_mode,
             citations=citations,
             graph_facts=graph_facts,
+            retrieval_metadata=metadata,
         )
 
     def _format_context(
         self, graph_facts: list[GraphFact], citations: list[SourceCitation]
     ) -> str:
-        sections: list[str] = []
-
-        if graph_facts:
-            fact_lines = [
-                f"- ({f.source}) -[{f.relationship}]-> ({f.target}) | Evidence: {f.evidence}"
-                for f in graph_facts
-            ]
-            sections.append("Knowledge Graph Facts:\n" + "\n".join(fact_lines))
-
-        if citations:
-            chunk_lines = [
-                f"[{c.filename}, chunk {c.chunk_index}]: {c.excerpt}"
-                for c in citations
-            ]
-            sections.append("Document Excerpts:\n" + "\n\n".join(chunk_lines))
-
-        return "\n\n".join(sections)
+        return HybridContextFusionEngine().fuse(
+            question="",
+            vector_results=citations,
+            graph_results=graph_facts,
+        ).formatted_context
 
     async def _log_question(
         self, session: AsyncSession, question: str, answer: str

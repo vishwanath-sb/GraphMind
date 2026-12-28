@@ -1,4 +1,4 @@
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
@@ -77,3 +77,29 @@ async def test_extract_from_chunk_filters_orphan_and_ungrounded_items() -> None:
     assert [e.name for e in output.entities] == ["Alice", "Acme Corp"]
     assert len(output.relationships) == 1
     assert output.relationships[0].relationship_type == "WORKS_AT"
+
+
+@pytest.mark.anyio
+async def test_extract_from_chunk_retries_on_429_rate_limit() -> None:
+    mock_result = ChunkExtractionResult(entities=[], relationships=[])
+    mock_structured_llm = MagicMock()
+    mock_structured_llm.ainvoke = AsyncMock(
+        side_effect=[
+            RuntimeError("429 RESOURCE_EXHAUSTED. Please retry in 2.5s."),
+            mock_result,
+        ]
+    )
+
+    mock_chat_model = MagicMock()
+    mock_chat_model.with_structured_output.return_value = mock_structured_llm
+
+    service = ExtractionService(chat_model=mock_chat_model)
+    with patch("app.services.extraction_service.asyncio.sleep", new=AsyncMock()) as sleep_mock:
+        output = await service.extract_from_chunk(
+            chunk_text="Test chunk",
+            document_id="doc-1",
+            chunk_id="doc-1_chunk_0",
+        )
+
+    assert output.entities == []
+    sleep_mock.assert_awaited_once_with(3.5)

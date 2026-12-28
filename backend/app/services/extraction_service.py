@@ -1,4 +1,6 @@
+import asyncio
 import logging
+import re
 from dataclasses import dataclass
 
 from langchain_core.language_models.chat_models import BaseChatModel
@@ -65,12 +67,11 @@ class ExtractionService:
             )
 
         structured_llm = self._get_model().with_structured_output(ChunkExtractionResult)
-        raw_result = await structured_llm.ainvoke(
-            [
-                SystemMessage(content=EXTRACTION_SYSTEM_PROMPT),
-                HumanMessage(content=f"Extract entities and relationships from:\n\n{chunk_text}"),
-            ]
-        )
+        messages = [
+            SystemMessage(content=EXTRACTION_SYSTEM_PROMPT),
+            HumanMessage(content=f"Extract entities and relationships from:\n\n{chunk_text}"),
+        ]
+        raw_result = await self._invoke_with_rate_limit_retry(structured_llm, messages, chunk_id)
 
         if not isinstance(raw_result, ChunkExtractionResult):
             raw_result = ChunkExtractionResult.model_validate(raw_result)
@@ -90,6 +91,30 @@ class ExtractionService:
             entities=valid_entities,
             relationships=valid_relationships,
         )
+
+    async def _invoke_with_rate_limit_retry(
+        self, structured_llm, messages, chunk_id: str, max_retries: int = 3
+    ):
+        for attempt in range(max_retries + 1):
+            try:
+                return await structured_llm.ainvoke(messages)
+            except Exception as exc:
+                msg = str(exc)
+                is_rate_limit = "429" in msg or "RESOURCE_EXHAUSTED" in msg
+                if not is_rate_limit or attempt >= max_retries:
+                    raise
+
+                match = re.search(r"retry in (\d+(?:\.\d+)?)s", msg, re.IGNORECASE)
+                delay = float(match.group(1)) + 1.0 if match else 15.0 * (attempt + 1)
+                delay = min(delay, 65.0)
+                logger.warning(
+                    "Rate limited on chunk %s (attempt %d/%d); sleeping %.1fs",
+                    chunk_id,
+                    attempt + 1,
+                    max_retries,
+                    delay,
+                )
+                await asyncio.sleep(delay)
 
     def _validate_extraction(
         self, result: ChunkExtractionResult
