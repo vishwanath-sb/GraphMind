@@ -1,3 +1,10 @@
+"""Unit tests for `ExtractionService` validation and rate-limit retry logic.
+
+Checks that ungrounded entities, orphan relationships, and self-loops are
+filtered out and that HTTP 429 responses trigger timed retries. Exists to
+verify extraction quality and resilience without calling live LLMs.
+"""
+
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest

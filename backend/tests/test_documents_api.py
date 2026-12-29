@@ -1,3 +1,10 @@
+"""API tests for `/api/documents/upload` validation and duplicate handling.
+
+Covers successful TXT upload, 400 rejection of unsupported extensions, and
+409 conflict on duplicate SHA-256 hashes. Exists to ensure document ingestion
+error handling stays accurate.
+"""
+
 from unittest.mock import AsyncMock, MagicMock, patch
 
 from fastapi.testclient import TestClient

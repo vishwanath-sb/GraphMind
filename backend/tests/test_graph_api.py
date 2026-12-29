@@ -1,3 +1,10 @@
+"""API tests for `/api/graph` listing and entity detail endpoints.
+
+Validates successful graph payload serialization and 404 handling for missing
+entities using mocked repository calls. Exists to catch routing and schema
+regressions in graph endpoints.
+"""
+
 from unittest.mock import AsyncMock, MagicMock, patch
 
 from fastapi.testclient import TestClient

@@ -1,3 +1,10 @@
+"""Unit tests for Neo4j vector search parameters and embedding reuse.
+
+Confirms `vector_search_chunks` forwards similarity threshold, document IDs,
+and over-fetched `fetch_k`, and that `GraphService` skips re-embedding chunks
+already embedded with the active model. Exists to protect vector retrieval.
+"""
+
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest

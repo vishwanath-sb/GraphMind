@@ -1,3 +1,10 @@
+"""FastAPI router for `/api/chat` question-answering endpoints.
+
+Accepts user questions, retrieval mode selections, and optional document
+filters, then delegates to `ChatService`. Exists to separate HTTP routing
+and request validation from RAG orchestration logic.
+"""
+
 from fastapi import APIRouter, Depends
 from neo4j import AsyncSession
 

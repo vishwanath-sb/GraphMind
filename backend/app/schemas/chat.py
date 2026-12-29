@@ -1,3 +1,10 @@
+"""Pydantic schemas for Chat and Hybrid GraphRAG retrieval contracts.
+
+Defines `RetrievalMode`, request/response models (`ChatRequest`, `ChatResponse`),
+structured query entity extraction output, citations, graph facts, and retrieval
+metadata. Exists to enforce API validation and clear data contracts.
+"""
+
 from enum import Enum
 
 from pydantic import BaseModel, Field

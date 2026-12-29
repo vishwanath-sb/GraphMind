@@ -1,3 +1,10 @@
+"""FastAPI router for `/api/graph` exploration and pathfinding endpoints.
+
+Exposes filtered graph data, entity details with provenance, neighbor
+expansion, and shortest-path queries via `GraphRepository`. Exists to back the
+interactive Graph Explorer UI and external graph queries.
+"""
+
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from neo4j import AsyncSession
 

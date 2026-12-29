@@ -1,3 +1,9 @@
+"""API tests for the `/health` status endpoint.
+
+Confirms the service reports `ok` when Neo4j is reachable and `degraded` when
+disconnected. Exists to keep liveness/readiness reporting reliable.
+"""
+
 from unittest.mock import AsyncMock, patch
 
 from fastapi.testclient import TestClient

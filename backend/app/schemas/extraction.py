@@ -1,3 +1,11 @@
+"""Pydantic schemas defining structured LLM output for graph extraction.
+
+Specifies allowed `EntityCategory` values and the `ExtractedEntity`,
+`ExtractedRelationship`, and `ChunkExtractionResult` models used with
+`with_structured_output()`. Exists to constrain and validate LLM extractions
+before they enter Neo4j.
+"""
+
 from enum import Enum
 
 from pydantic import BaseModel, Field

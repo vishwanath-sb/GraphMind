@@ -1,3 +1,10 @@
+"""FastAPI application entry point and lifecycle manager.
+
+Creates the GraphMind API app, configures CORS, registers feature routers,
+exposes the /health endpoint, and manages Neo4j connection/schema startup and
+shutdown. Exists as the single composition root for the backend server.
+"""
+
 import logging
 from contextlib import asynccontextmanager
 

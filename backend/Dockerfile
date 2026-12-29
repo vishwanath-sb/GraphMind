@@ -1,3 +1,7 @@
+# Container image definition for the GraphMind FastAPI backend.
+# Installs Python dependencies, copies the app package, creates the uploads
+# directory, and runs Uvicorn. Exists for reproducible backend deployments.
+
 FROM python:3.12-slim
 
 WORKDIR /app

@@ -1,3 +1,10 @@
+"""Pydantic response schemas for the Dashboard summary endpoint.
+
+Models aggregate counts, entity type distribution buckets, recent uploads, and
+recent questions. Exists to give the frontend a strongly typed contract for
+the `/api/dashboard` payload.
+"""
+
 from pydantic import BaseModel, Field
 
 

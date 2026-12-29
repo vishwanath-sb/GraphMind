@@ -1,3 +1,10 @@
+"""FastAPI router for `/api/documents` upload, management, and extraction endpoints.
+
+Handles multipart file uploads, listing, retrieval, deletion, and triggering
+knowledge-graph extraction while mapping domain exceptions to HTTP status
+codes. Exists to expose the document ingestion pipeline over REST.
+"""
+
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from neo4j import AsyncSession
 

@@ -1,3 +1,10 @@
+"""Unit tests for extraction schema validation and LLM provider selection.
+
+Checks Pydantic constraints on extraction models, Gemini instantiation via
+`get_chat_model()`, and rejection of unknown providers. Exists to catch
+configuration and schema mismatches early.
+"""
+
 from unittest.mock import patch
 
 import pytest

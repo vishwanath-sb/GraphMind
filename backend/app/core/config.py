@@ -1,3 +1,11 @@
+"""Application configuration loaded from environment variables and `.env`.
+
+Defines the typed `Settings` model and cached `get_settings()` accessor for
+Neo4j credentials, CORS origins, upload/chunking limits, hybrid retrieval
+parameters, and LLM/embedding provider settings. Exists to centralize and
+validate runtime configuration in one place.
+"""
+
 from functools import lru_cache
 from pathlib import Path
 

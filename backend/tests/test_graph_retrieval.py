@@ -1,3 +1,10 @@
+"""Unit tests for multi-hop graph retrieval and overview fallback behavior.
+
+Verifies `find_entities_and_facts_by_terms` uses multi-hop Cypher with
+document filtering and that `retrieve_graph` falls back to overview facts
+when no query entities are extracted. Exists to guard GraphRAG retrieval.
+"""
+
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest

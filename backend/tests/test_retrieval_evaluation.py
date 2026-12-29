@@ -1,3 +1,10 @@
+"""Evaluation benchmark test comparing vector, graph, and hybrid recall.
+
+Runs a synthetic multi-hop QA dataset across all three `RetrievalMode` values
+to verify hybrid retrieval achieves the highest or equal keyword recall and
+complete source coverage. Exists to quantitatively validate hybrid GraphRAG.
+"""
+
 from dataclasses import dataclass
 from unittest.mock import AsyncMock, MagicMock
 

@@ -1,3 +1,11 @@
+"""Factory functions for LangChain chat and embedding models.
+
+Resolves API keys and instantiates the configured provider (Gemini or OpenAI)
+based on `Settings.llm_provider`. Exists so services stay provider-agnostic
+and model construction logic is not duplicated across extraction, embedding,
+and chat pipelines.
+"""
+
 from langchain_core.embeddings import Embeddings
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_google_genai import (

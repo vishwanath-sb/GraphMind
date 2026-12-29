@@ -1,3 +1,10 @@
+"""Pydantic response schemas for Knowledge Graph exploration endpoints.
+
+Defines `GraphNode`, `GraphEdge`, `GraphDataResponse`, `EntityProvenance`, and
+`EntityDetailResponse`. Exists to keep `/api/graph` payloads consistent with
+the frontend graph visualization types.
+"""
+
 from pydantic import BaseModel, Field
 
 

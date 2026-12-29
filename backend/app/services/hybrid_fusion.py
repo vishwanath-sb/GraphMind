@@ -1,3 +1,10 @@
+"""Reciprocal Rank Fusion (RRF) engine for combining vector and graph retrieval.
+
+Deduplicates vector chunks and graph triples, scores items by rank, boosts
+chunks corroborated by graph evidence, collects source documents, and builds a
+character-budgeted prompt context. Exists to unify both retrieval signals cleanly.
+"""
+
 import re
 from typing import Any, Literal
 

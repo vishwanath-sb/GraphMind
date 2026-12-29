@@ -1,3 +1,11 @@
+"""Service that synthesizes grounded QA answers from retrieved context.
+
+Invokes `RetrievalService` according to the requested `RetrievalMode`, formats
+a strict grounding prompt for the chat LLM, extracts text across provider
+response formats, and logs questions to Neo4j. Exists to coordinate end-to-end
+conversational QA over the knowledge graph.
+"""
+
 import logging
 import uuid
 from typing import Any

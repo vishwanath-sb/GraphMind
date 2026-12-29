@@ -1,3 +1,10 @@
+"""Unit tests for `GraphRepository` entity persistence and Cypher safety.
+
+Ensures relationship types are normalized and validated against injection
+patterns, and verifies `upsert_entity` returns the persisted record. Exists
+to protect graph write operations and query safety.
+"""
+
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest

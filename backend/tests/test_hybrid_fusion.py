@@ -1,3 +1,10 @@
+"""Unit tests for `HybridContextFusionEngine` RRF merging and budgeting.
+
+Verifies deduplication, boosting of vector chunks corroborated by graph facts,
+source document tracking, and context character limits. Exists to guarantee
+consistent prompt context assembly.
+"""
+
 from app.schemas.chat import GraphFact, SourceCitation
 from app.services.hybrid_fusion import HybridContextFusionEngine
 

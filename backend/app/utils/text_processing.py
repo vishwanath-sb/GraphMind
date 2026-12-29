@@ -1,3 +1,11 @@
+"""Document text extraction, normalization, and overlapping chunking utilities.
+
+Extracts text (with page numbers for PDFs) from PDF, DOCX, and TXT bytes,
+cleans whitespace noise, and splits content into overlapping chunks along
+natural boundaries. Exists to keep parsing and chunking logic pure, reusable,
+and isolated from storage and API code.
+"""
+
 import io
 import re
 from dataclasses import dataclass

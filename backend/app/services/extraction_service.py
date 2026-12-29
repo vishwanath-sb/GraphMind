@@ -1,3 +1,10 @@
+"""LLM-powered entity and relationship extraction service for document chunks.
+
+Calls the chat model with structured output, retries on HTTP 429 rate limits,
+and filters out ungrounded entities, orphan/self-loop relationships, and unsafe
+relationship types. Exists to turn raw text chunks into validated graph triples.
+"""
+
 import asyncio
 import logging
 import re

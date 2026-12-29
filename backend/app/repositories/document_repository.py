@@ -1,3 +1,11 @@
+"""Data-access repository for `:Document` and `:Chunk` nodes in Neo4j.
+
+Encapsulates Cypher queries for deduplication by SHA-256 hash, document/chunk
+creation, status updates, cascading deletes with orphan entity cleanup,
+embedding storage, and vector similarity search. Exists to isolate database
+query logic from services.
+"""
+
 from typing import Any
 
 from neo4j import AsyncSession

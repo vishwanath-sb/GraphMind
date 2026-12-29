@@ -1,3 +1,10 @@
+"""Pydantic schemas and status enum for document ingestion endpoints.
+
+Defines `DocumentStatus`, document metadata responses, list wrappers, and
+extraction result summaries. Exists to standardize document lifecycle states
+and validate `/api/documents` API responses.
+"""
+
 from enum import Enum
 
 from pydantic import BaseModel

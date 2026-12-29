@@ -1,0 +1,13 @@
+/**
+ * Global stylesheet for the GraphMind frontend.
+ * Loads Tailwind CSS v4 and sets base dark-theme body typography and colors.
+ * Exists to apply application-wide styling defaults across all routes.
+ */
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #0f172a;
+  color: #f8fafc;
+}

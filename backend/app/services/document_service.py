@@ -1,3 +1,10 @@
+"""Service orchestrating document validation, parsing, chunking, and storage.
+
+Validates file type/size, deduplicates uploads via SHA-256 hash, persists raw
+files on disk, extracts/chunks text, and stores metadata and chunks in Neo4j
+with rollback on failure. Exists to keep ingestion rules out of API routes.
+"""
+
 import hashlib
 import logging
 import uuid

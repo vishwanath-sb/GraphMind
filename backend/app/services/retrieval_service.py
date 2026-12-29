@@ -1,3 +1,11 @@
+"""Hybrid GraphRAG retrieval service combining vector search and graph traversal.
+
+Extracts query terms via LLM, queries Neo4j vector index and multi-hop entity
+neighborhoods based on `RetrievalMode` (vector, graph, or hybrid), and merges
+results via `HybridContextFusionEngine`. Exists to supply grounded context to
+`ChatService` with graceful per-modality fallback.
+"""
+
 import logging
 import time
 from typing import Any

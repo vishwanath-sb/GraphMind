@@ -1,3 +1,10 @@
+"""Neo4j async driver lifecycle management and FastAPI session dependency.
+
+Wraps the single shared `AsyncDriver` pool (`neo4j_client`) and provides
+`get_neo4j_session()` for per-request sessions. Exists to safely reuse pooled
+database connections and guarantee clean session disposal.
+"""
+
 import logging
 from collections.abc import AsyncGenerator
 

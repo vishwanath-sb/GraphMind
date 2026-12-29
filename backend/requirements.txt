@@ -1,3 +1,7 @@
+# Python runtime and test dependencies for the GraphMind backend API.
+# Installed locally or during Docker builds. Exists to pin compatible versions
+# for FastAPI, Neo4j, document parsers, LangChain providers, and pytest.
+
 fastapi>=0.115.0,<1.0.0
 uvicorn[standard]>=0.32.0,<1.0.0
 pydantic-settings>=2.6.0,<3.0.0

@@ -1,3 +1,11 @@
+"""Idempotent Neo4j schema initialization for constraints and indexes.
+
+Creates uniqueness constraints on Document, Chunk, and Entity IDs, lookup
+indexes for deduplication/filtering, and the cosine vector index for chunk
+embeddings. Exists so a fresh database is ready for graph and vector queries
+automatically on backend startup.
+"""
+
 import logging
 
 from neo4j import AsyncDriver

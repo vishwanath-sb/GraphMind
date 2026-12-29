@@ -1,3 +1,10 @@
+"""Unit tests for `GraphService` entity ID determinism and extraction workflow.
+
+Tests UUID5 deduplication across casing/whitespace, successful document-to-graph
+processing with embeddings, and marking documents `failed` on error. Exists to
+verify graph construction orchestration in isolation.
+"""
+
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest

@@ -1,3 +1,10 @@
+"""FastAPI router for `/api/dashboard` analytics summary endpoints.
+
+Queries Neo4j for document, entity, and relationship totals, entity type
+distribution, recent uploads, and recent query logs. Exists to power the
+overview Dashboard page with a single aggregated API call.
+"""
+
 from fastapi import APIRouter, Depends
 from neo4j import AsyncSession
 

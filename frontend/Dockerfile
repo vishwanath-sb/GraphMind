@@ -1,3 +1,7 @@
+# Multi-stage container build for the GraphMind React frontend.
+# Compiles the Vite/TypeScript bundle in Node.js and serves static assets via
+# Nginx. Exists for lightweight, reproducible production frontend deployments.
+
 FROM node:22-alpine AS build
 
 WORKDIR /app

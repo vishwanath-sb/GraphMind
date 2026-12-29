@@ -1,3 +1,10 @@
+"""Unit and API tests for `ChatService`, `RetrievalService` modes, and `/api/chat`.
+
+Verifies grounded answers with citations, empty-retrieval handling, Gemini
+content-block normalization, vector/graph/hybrid mode routing, and request
+validation. Exists to prevent regressions in the QA pipeline.
+"""
+
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest

@@ -1,3 +1,10 @@
+"""Unit tests for document parsing, text cleaning, and overlapping chunking.
+
+Exercises TXT, DOCX, and PDF extraction, unsupported-extension rejection,
+whitespace normalization, chunk overlap, and PDF page number preservation.
+Exists to ensure ingestion preprocessing stays accurate.
+"""
+
 import io
 
 import docx

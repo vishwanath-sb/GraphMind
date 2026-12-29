@@ -1,3 +1,10 @@
+"""API tests for the `/api/dashboard` summary endpoint.
+
+Mocks Neo4j session results to verify aggregate document, entity, and
+relationship counts are serialized properly. Exists to guard the Dashboard
+API contract without needing a live database.
+"""
+
 from unittest.mock import AsyncMock, MagicMock, patch
 
 from fastapi.testclient import TestClient

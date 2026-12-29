@@ -1,3 +1,11 @@
+"""Service that builds the Neo4j knowledge graph and chunk embeddings for a document.
+
+Deterministically normalizes entity names into UUID5 IDs for deduplication,
+runs per-chunk extraction, writes entities/mentions/relationships to Neo4j,
+and generates missing vector embeddings while tracking processing status.
+Exists to orchestrate the full document-to-graph pipeline.
+"""
+
 import logging
 import re
 import uuid

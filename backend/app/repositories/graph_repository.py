@@ -1,3 +1,11 @@
+"""Data-access repository for `:Entity` nodes and relationships in Neo4j.
+
+Provides safe relationship-type validation (preventing Cypher injection) and
+parameterized queries for entity upserts, relationships, chunk mentions,
+filtered graph views, provenance details, neighbor expansion, shortest paths,
+and multi-hop GraphRAG fact lookup. Exists to keep Cypher isolated from business logic.
+"""
+
 import re
 from typing import Any
 
