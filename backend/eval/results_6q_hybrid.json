@@ -1,0 +1,169 @@
+{
+  "retrieval_mode": "hybrid",
+  "top_k": 3,
+  "num_samples": 6,
+  "summary_averages": {
+    "faithfulness": 0.9048,
+    "context_entity_recall": 0.6961,
+    "factual_correctness(mode=f1)": 0.605
+  },
+  "citation_and_graph_grounding_counts": {
+    "pass": 6,
+    "partial": 0,
+    "fail": 0
+  },
+  "samples": [
+    {
+      "id": "atlas_01_leadership_multihop",
+      "category": "multi_hop",
+      "question": "Who manages the team that builds language-model services used by Project Atlas, and who is the Atlas technical lead working with that team?",
+      "reference": "Priya Nair manages the Applied AI team, which builds language-model services used by Project Atlas. Ravi Kumar is the Atlas technical lead who works with the Applied AI team.",
+      "expected_sources": [
+        "GraphMind_Sample_1_Project_Atlas.pdf"
+      ],
+      "answer": "Based on the provided documents:\n\n* **Manager of the Applied AI team:** Priya Nair manages the Applied AI team, which builds the language-model services used by Project Atlas (*GraphMind_Sample_1_Project_Atlas.pdf*, page 1).\n* **Atlas Technical Lead:** Ravi Kumar is the Atlas technical lead who works with that team (*GraphMind_Sample_1_Project_Atlas.pdf*, page 1).",
+      "actual_sources": [
+        "GraphMind_Sample_1_Project_Atlas.pdf"
+      ],
+      "num_citations": 3,
+      "num_graph_facts": 22,
+      "scores": {
+        "faithfulness": 1.0,
+        "context_entity_recall": 0.6,
+        "factual_correctness(mode=f1)": 1.0
+      },
+      "citation_and_graph_grounding": {
+        "value": "pass",
+        "reason": "The assistant accurately identifies Priya Nair as the manager of the Applied AI team and Ravi Kumar as the Atlas technical lead working with that team, perfectly matching both the retrieved document text and the knowledge graph facts with correct file and page citations."
+      }
+    },
+    {
+      "id": "horizon_01_security_controls_and_p1",
+      "category": "constraints",
+      "question": "Under Horizon Health's security policy, what encryption and MFA controls protect Confidential data and production access, and who must BluePeak's Support Desk notify during a Priority 1 security incident?",
+      "reference": "Access to production databases and cloud consoles requires hardware-backed MFA and RBAC managed through VaultGuard, and Confidential records require AES-256 encryption at rest with customer-managed keys rotated every ninety days. During a Priority 1 security incident, the BluePeak Support Desk managed by Amira Shah immediately notifies Noah Williams and Horizon Health's on-call security lead Kiran Rao, who coordinates containment with Vikram Desai and sends approved regulatory notifications via NotifyNow.",
+      "expected_sources": [
+        "GraphMind Sample 4 - Horizon Security Policy.pdf"
+      ],
+      "answer": "Based on Horizon Health's security policy (*Horizon Health \u2014 Cloud Security & Compliance Policy, POL-SEC-2026-04*), here are the encryption, access controls, and incident notification requirements:\n\n### **Encryption and Access Controls**\n* **Data Protection for Confidential Data:** Confidential records require **AES-256 encryption at rest** with customer-managed keys rotated every ninety days. Additionally, only approved security groups may process Confidential documents inside knowledge platforms such as Project Atlas (*Horizon Health Sample 4, Page 1*).\n* **Production Access Control:** Role-based access with **hardware MFA via VaultGuard** is required for access management (Control ID SEC-01, managed by Identity Engineering) (*Horizon Health Sample 4, Page 1*).\n\n### **Priority 1 Incident Notifications**\nDuring a Priority 1 security incident, the BluePeak Support Desk (managed by Amira Shah) must immediately notify:\n1. **Noah Williams** (*Horizon Health Sample 4, Page 2*; Graph Retrieval)\n2. **Kiran Rao** (Horizon Health\u2019s on-call security lead) (*Horizon Health Sample 4, Page 2*)",
+      "actual_sources": [
+        "GraphMind Sample 4 - Horizon Security Policy.pdf"
+      ],
+      "num_citations": 3,
+      "num_graph_facts": 23,
+      "scores": {
+        "faithfulness": 1.0,
+        "context_entity_recall": 0.9,
+        "factual_correctness(mode=f1)": 0.59
+      },
+      "citation_and_graph_grounding": {
+        "value": "pass",
+        "reason": "The assistant response accurately details the encryption, access controls, and incident notification requirements using the provided document excerpts and graph facts, with precise citations to Horizon Health Sample 4 (Pages 1 and 2)."
+      }
+    },
+    {
+      "id": "helios_01_fulfillment_and_support",
+      "category": "multi_hop",
+      "question": "How does Helios Logistics reconcile stock updates back to Orion's Inventory Service, and how are Priority 2 warehouse scanner outage tickets routed?",
+      "reference": "Helios's WMS pushes updated stock levels back to Orion's Inventory Service over HTTPS REST API, which updates PostgreSQL and invalidates stale stock entries in Redis. Warehouse scanner outages are monitored by BluePeak PulseWatch, and Priority 2 tickets are routed through ServiceHub by Amira Shah's Support Desk to Helios's Integration Ops team led by Neha Kulkarni.",
+      "expected_sources": [
+        "GraphMind Sample 5 - Helios Logistics Blueprint.pdf",
+        "GraphMind_Sample_2_Support_Operations.pdf"
+      ],
+      "answer": "Based on the provided documents, here is how stock updates and ticket routing are handled:\n\n* **Stock Updates Reconciliation:** \n  Stock levels updated inside the Helios WMS are pushed back to Orion's Inventory Service over the **HTTPS REST API**\n (to reconcile physical shelf counts and damaged stock). This update then causes Orion's Inventory Service to update PostgreSQL and invalidate stale stock availability entries in Redis. \n  *(Source: GraphMind Sample 5 - Helios Logistics Blueprint.pdf, pages 1 and 2)*\n\n* **Priority 2 Warehouse Scanner Outage Ticket Routing:** \n  Warehouse scanner outages are monitored by BluePeak Services through PulseWatch. When these tickets are escalated to **Priority 2**, they are routed through **ServiceHub** by Amira Shah\u2019s Support Desk to Helios\u2019s Integration Ops team, which is led by Neha Kulkarni.\n  *(Source: GraphMind Sample 5 - Helios Logistics Blueprint.pdf, pages 1 and 2)*",
+      "actual_sources": [
+        "GraphMind Sample 5 - Helios Logistics Blueprint.pdf"
+      ],
+      "num_citations": 3,
+      "num_graph_facts": 24,
+      "scores": {
+        "faithfulness": 1.0,
+        "context_entity_recall": 0.6364,
+        "factual_correctness(mode=f1)": 0.86
+      },
+      "citation_and_graph_grounding": {
+        "value": "pass",
+        "reason": "The assistant accurately answered both parts of the question regarding stock updates reconciliation and Priority 2 ticket routing using facts directly supported by the retrieved documents, and properly cited the source document and page numbers."
+      }
+    },
+    {
+      "id": "cross_01_inc8841_root_cause_chain",
+      "category": "cross_document_multihop",
+      "question": "What caused incident INC-8841 at Meridian Payments, which security control from Horizon Health's policy was bypassed, and what downstream impact did it have on Helios Logistics?",
+      "reference": "INC-8841 was a 42-minute TLS certificate expiration outage at Meridian Payments (PayGate's settlement partner) affecting Orion's Bengaluru region; retries without exponential backoff saturated PostgreSQL connection pools. An unmonitored intermediate certificate bypassed VaultGuard's automated 90-day rotation check required by Horizon Health's policy. Delayed PaymentAuthorized events caused temporary fulfillment holds in the Helios Logistics Dispatch Adapter.",
+      "expected_sources": [
+        "GraphMind Sample 8 - Meridian Post-Incident Review.pdf",
+        "GraphMind Sample 4 - Horizon Security Policy.pdf",
+        "GraphMind Sample 5 - Helios Logistics Blueprint.pdf"
+      ],
+      "answer": "Based on the provided documents and context:\n\n* **Cause of Incident INC-8841:** The incident at Meridian Payments was caused by a 42-minute TLS certificate expiration outage stemming from an unmonitored intermediate certificate on the Bengaluru payment gateway. Additionally, because Orion Retail Group's Payment Service retried failed requests without exponential backoff, connection pools on the PostgreSQL transaction store quickly saturated (*GraphMind Sample 8 - Meridian Post-Incident Review.pdf*, page 1).\n* **Bypassed Security Control from Horizon Health's Policy:** The provided context mentions that the unmonitored intermediate certificate bypassed **VaultGuard\u2019s automated 90-day rotation check** (*GraphMind Sample 8 - Meridian Post-Incident Review.pdf*, page 1). However, the retrieved excerpts do not contain the specific text of Horizon Health's internal security policy to link this directly as a Horizon Health policy control. \n* **Downstream Impact on Helios Logistics:** The delayed *PaymentAuthorized* events caused temporary fulfillment holds in the **Helios Logistics Dispatch Adapter** (*GraphMind Sample 8 - Meridian Post-Incident Review.pdf*, page 1).",
+      "actual_sources": [
+        "GraphMind Sample 8 - Meridian Post-Incident Review.pdf"
+      ],
+      "num_citations": 3,
+      "num_graph_facts": 23,
+      "scores": {
+        "faithfulness": 1.0,
+        "context_entity_recall": 0.8182,
+        "factual_correctness(mode=f1)": 0.5
+      },
+      "citation_and_graph_grounding": {
+        "value": "pass",
+        "reason": "The assistant accurately identifies the cause of INC-8841, correctly notes that the retrieved text does not contain Horizon Health's specific policy text while correctly identifying VaultGuard's rotation check, and accurately details the downstream impact on Helios Logistics, all supported by accurate document citations."
+      }
+    },
+    {
+      "id": "cross_02_paygate_sla_to_incident_owners",
+      "category": "cross_document_multihop",
+      "question": "If PayGate authorization latency exceeds 3 seconds in Bengaluru, which team opens a P1 ticket in ServiceHub, what happened when that occurred on 14 September 2026, and who owns the post-incident action item to update the vendor SLA review?",
+      "reference": "Orion's FinTech Engineering team led by Mei Tan opens a Priority 1 ticket in ServiceHub. On 14 September 2026 (INC-8841), latency exceeded 3 seconds with a 28% error rate at 10:12 IST, PulseWatch automatically opened the P1 alert in ServiceHub at 10:14 IST, and Noah Williams served as incident commander. Daniel Brooks (BluePeak) owns the action item to update the vendor SLA review with Meridian uptime data by 15 October 2026.",
+      "expected_sources": [
+        "GraphMind Sample 7 - Apex Vendor SLA Dossier.pdf",
+        "GraphMind Sample 8 - Meridian Post-Incident Review.pdf"
+      ],
+      "answer": "Based on the provided documents and knowledge graph facts:\n\n* **Team that opens a P1 ticket:** If PayGate experiences payment authorization latency exceeding three seconds in the Bengaluru region, Orion\u2019s FinTech Engineering team (led by Mei Tan) opens a Priority 1 ticket in ServiceHub (*GraphMind Sample 7 - Apex Vendor SLA Dossier.pdf*, page 1). Additionally, BluePeak PulseWatch automatically opened Priority 1 ticket INC-8841 during the incident (*GraphMind Sample 8 - Meridian Post-Incident Review.pdf*, page 1).\n* **What happened on 14 September 2026:** Authorization latency exceeded 3 seconds and the error rate hit 28% at 10:12 IST due to an unmonitored intermediate certificate on the Bengaluru payment gateway that bypassed VaultGuard's automated 90-day rotation check. This\n caused delayed `PaymentAuthorized` events and temporary fulfillment holds in the Helios Logistics Dispatch Adapter. An automated P1 alert (INC-8841) was opened by BluePeak PulseWatch at 10:14 IST, a customer-facing degradation notice was dispatched by Sofia Martin via NotifyNow at 10:25 IST, and a renewed TLS certificate was deployed by Meridian Ops / Mei Tan at 10:54 IST (*GraphMind Sample 8 - Meridian Post-Incident Review.pdf*, page 1).\n* **Owner of the post-incident action item:** The post-incident action item to update the vendor SLA review with Meridian uptime data is owned by **Daniel Brooks (BluePeak)**, with a target completion date of 15 October 2026 (*GraphMind Sample 8 - Meridian Post-Incident Review.pdf*, page 1).",
+      "actual_sources": [
+        "GraphMind Sample 7 - Apex Vendor SLA Dossier.pdf",
+        "GraphMind Sample 8 - Meridian Post-Incident Review.pdf"
+      ],
+      "num_citations": 3,
+      "num_graph_facts": 23,
+      "scores": {
+        "faithfulness": 1.0,
+        "context_entity_recall": 0.4444,
+        "factual_correctness(mode=f1)": 0.43
+      },
+      "citation_and_graph_grounding": {
+        "value": "pass",
+        "reason": "The assistant accurately answers all parts of the question, fully grounds its claims in the provided text and graph facts, and correctly cites the source documents and page numbers."
+      }
+    },
+    {
+      "id": "cross_03_governance_and_atlas_roles",
+      "category": "cross_document_multihop",
+      "question": "Which Data Governance Lead connects Project Atlas (Northstar Analytics), Horizon Health's security policy, and Vertex Labs' data standard, and what rule do all three enforce regarding source-document provenance or deletion?",
+      "reference": "Elena Garc\u00eda connects all three: she leads data governance for Project Atlas at Northstar Analytics, approves Horizon Health's Cloud Security & Compliance Policy, and partners with Rohan Kapoor and Priya Nair on Vertex Labs' Data Platform & Governance Standard. All require source-document provenance (evidence snippets and chunk identifiers) for AI-extracted facts, and both Project Atlas and Vertex Labs require that deleting a source document removes or invalidates graph facts supported only by that document.",
+      "expected_sources": [
+        "GraphMind_Sample_1_Project_Atlas.pdf",
+        "GraphMind Sample 4 - Horizon Security Policy.pdf",
+        "GraphMind Sample 6 - Vertex Data Governance.pdf"
+      ],
+      "answer": "Based on the provided documents and knowledge graph facts:\n\n* **Data Governance Lead:** **Elena Garc\u00eda** connects all three, as she is responsible for data governance at Northstar Analytics / Project Atlas (`GraphMind_Sample_1_Project_Atlas.pdf`, page 1), approved Horizon Health's security policy (`GraphMind Sample 4 - Horizon Security Policy.pdf`), and advises on enterprise compliance standards. \n* **Provenance / Deletion Rule:** All three enforce that extracted graph facts stored in the Neo4j Graph Store are **tied to the source document and must be invalidated immediately upon source deletion** (`GraphMind Sample 6 - Vertex Data Governance.pdf`, page 1; `GraphMind_Sample_1_Project_Atlas.pdf`, page 1). Additionally, any extracted relationship lacking a supporting text snippet/provenance is rejected prior to Neo4j persistence (`GraphMind Sample 6 - Vertex Data Governance.pdf`, page 2).",
+      "actual_sources": [
+        "GraphMind Sample 6 - Vertex Data Governance.pdf",
+        "GraphMind_Sample_1_Project_Atlas.pdf"
+      ],
+      "num_citations": 3,
+      "num_graph_facts": 25,
+      "scores": {
+        "faithfulness": 0.4286,
+        "context_entity_recall": 0.7778,
+        "factual_correctness(mode=f1)": 0.25
+      },
+      "citation_and_graph_grounding": {
+        "value": "pass",
+        "reason": "The assistant correctly identified Elena Garc\u00eda as the Data Governance Lead connecting Project Atlas, Horizon Health's security policy, and Vertex Labs' standard, and accurately cited the rules regarding source-document provenance and deletion with matching source filenames and pages."
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "atlas_01_leadership_multihop",
+    "category": "multi_hop",
+    "question": "Who manages the team that builds language-model services used by Project Atlas, and who is the Atlas technical lead working with that team?",
+    "reference": "Priya Nair manages the Applied AI team, which builds language-model services used by Project Atlas. Ravi Kumar is the Atlas technical lead who works with the Applied AI team.",
+    "expected_sources": ["GraphMind_Sample_1_Project_Atlas.pdf"]
+  },
+  {
+    "id": "atlas_02_dependencies",
+    "category": "dependencies",
+    "question": "What does the Atlas API depend on, and which Python libraries does the Document Worker depend on?",
+    "reference": "The Atlas API depends on the Document Worker, Entity Extraction Service, and Graph Store. The Document Worker depends on PyMuPDF and python-docx to extract text from PDF and DOCX files.",
+    "expected_sources": ["GraphMind_Sample_1_Project_Atlas.pdf"]
+  },
+  {
+    "id": "atlas_03_governance_deletion",
+    "category": "constraints",
+    "question": "What are the document classification levels in Project Atlas, and what must happen when a source document is deleted?",
+    "reference": "Documents in Project Atlas are classified as Public, Internal, or Confidential. When a source document is deleted, graph facts that are supported only by that document must also be removed or invalidated.",
+    "expected_sources": ["GraphMind_Sample_1_Project_Atlas.pdf"]
+  },
+  {
+    "id": "support_01_escalation_p1_p2",
+    "category": "procedures",
+    "question": "How do Priority 1 and Priority 2 escalation procedures differ at BluePeak Services?",
+    "reference": "For Priority 1 incidents affecting a critical customer-facing service, the Support Desk immediately notifies Noah Williams and the on-call Cloud Reliability engineer, and the incident commander coordinates recovery. For Priority 2 incidents affecting a limited service area, the Support Desk assigns the ticket to the appropriate resolver group and monitors progress; if unresolved, Amira Shah escalates it to Daniel Brooks.",
+    "expected_sources": ["GraphMind_Sample_2_Support_Operations.pdf"]
+  },
+  {
+    "id": "support_02_tools_maintenance",
+    "category": "multi_hop",
+    "question": "Which team maintains ServiceHub, which team maintains PulseWatch, and how does NotifyNow generate customer status updates?",
+    "reference": "ServiceHub is maintained by the Business Applications team and PulseWatch is maintained by the Cloud Reliability team. NotifyNow sends customer-facing status updates based on approved incident notes from ServiceHub.",
+    "expected_sources": ["GraphMind_Sample_2_Support_Operations.pdf"]
+  },
+  {
+    "id": "support_03_training",
+    "category": "ownership",
+    "question": "Who trains new Support Desk analysts on ServiceHub, and who trains Customer Success associates on NotifyNow?",
+    "reference": "Amira Shah trains new Support Desk analysts on ServiceHub, and Sofia Martin trains Customer Success associates on the NotifyNow communication workflow.",
+    "expected_sources": ["GraphMind_Sample_2_Support_Operations.pdf"]
+  },
+  {
+    "id": "orion_01_event_flow",
+    "category": "multi_hop",
+    "question": "In the Orion Retail Modernization architecture, what event does the Order Service publish to EventBridge, which service consumes it, and what events can that service publish next?",
+    "reference": "The Order Service publishes OrderCreated events to EventBridge. The Inventory Service consumes OrderCreated events and publishes either InventoryReserved or InventoryUnavailable events.",
+    "expected_sources": ["GraphMind_Sample_3_Orion_Modernization.pdf"]
+  },
+  {
+    "id": "orion_02_data_and_team_ownership",
+    "category": "multi_hop",
+    "question": "Which database and cache does the Inventory Service use, and who manages the team that owns the Inventory Service?",
+    "reference": "The Inventory Service uses PostgreSQL as its operational database and Redis to cache frequently requested stock availability. It is owned by the Supply Chain Engineering team, which is managed by Oliver Grant.",
+    "expected_sources": ["GraphMind_Sample_3_Orion_Modernization.pdf"]
+  },
+  {
+    "id": "orion_03_security_and_rollout",
+    "category": "constraints",
+    "question": "What security constraints apply to raw card numbers and payment authorization in Orion, and which region is covered by the first production rollout?",
+    "reference": "The Payment Service must not store raw card numbers and raw card numbers must never be written to application logs. It must use a provider transaction reference to prevent duplicate authorization. The first production rollout covers the Bengaluru distribution region, followed by Pune and Hyderabad after the initial reliability review.",
+    "expected_sources": ["GraphMind_Sample_3_Orion_Modernization.pdf"]
+  },
+  {
+    "id": "horizon_01_security_controls_and_p1",
+    "category": "constraints",
+    "question": "Under Horizon Health's security policy, what encryption and MFA controls protect Confidential data and production access, and who must BluePeak's Support Desk notify during a Priority 1 security incident?",
+    "reference": "Access to production databases and cloud consoles requires hardware-backed MFA and RBAC managed through VaultGuard, and Confidential records require AES-256 encryption at rest with customer-managed keys rotated every ninety days. During a Priority 1 security incident, the BluePeak Support Desk managed by Amira Shah immediately notifies Noah Williams and Horizon Health's on-call security lead Kiran Rao, who coordinates containment with Vikram Desai and sends approved regulatory notifications via NotifyNow.",
+    "expected_sources": ["GraphMind Sample 4 - Horizon Security Policy.pdf"]
+  },
+  {
+    "id": "helios_01_fulfillment_and_support",
+    "category": "multi_hop",
+    "question": "How does Helios Logistics reconcile stock updates back to Orion's Inventory Service, and how are Priority 2 warehouse scanner outage tickets routed?",
+    "reference": "Helios's WMS pushes updated stock levels back to Orion's Inventory Service over HTTPS REST API, which updates PostgreSQL and invalidates stale stock entries in Redis. Warehouse scanner outages are monitored by BluePeak PulseWatch, and Priority 2 tickets are routed through ServiceHub by Amira Shah's Support Desk to Helios's Integration Ops team led by Neha Kulkarni.",
+    "expected_sources": [
+      "GraphMind Sample 5 - Helios Logistics Blueprint.pdf",
+      "GraphMind_Sample_2_Support_Operations.pdf"
+    ]
+  },
+  {
+    "id": "vertex_01_retention_and_eval_gates",
+    "category": "constraints",
+    "question": "According to Vertex Labs' Data Platform & Governance Standard, what are the retention periods for Order & Fulfillment Events, Audit Logs, and Payment Transaction Refs, and who signs off on quarterly schema migrations?",
+    "reference": "Order & Fulfillment Events in the Cloud Data Warehouse are retained for 7 years (archived after 24 months, purged after 7 years), Application & Audit Logs in SentinelSIEM Object Store are retained for 3 years under immutable lock, and Payment Transaction Refs in PostgreSQL are retained for 7 years with no raw card numbers stored. Rohan Kapoor and Ravi Kumar (Atlas technical lead) jointly sign off on quarterly schema migrations.",
+    "expected_sources": ["GraphMind Sample 6 - Vertex Data Governance.pdf"]
+  },
+  {
+    "id": "apex_01_vendor_slas_and_penalties",
+    "category": "ownership",
+    "question": "What are the contracted uptime SLAs and owning teams for PayGate, MailJet, TextWave, and NotifyNow, and when do service credits apply?",
+    "reference": "PayGate has a 99.99% uptime SLA owned by FinTech Engineering (Mei Tan), MailJet has a 99.95% SLA owned by Customer Experience Engineering (Lucas Silva), TextWave has a 99.90% SLA owned by Customer Experience Engineering (Lucas Silva), and NotifyNow has a 99.95% SLA owned by Customer Success (Sofia Martin). Service credits apply when monthly uptime falls below the contracted threshold for two consecutive billing cycles.",
+    "expected_sources": ["GraphMind Sample 7 - Apex Vendor SLA Dossier.pdf"]
+  },
+  {
+    "id": "cross_01_inc8841_root_cause_chain",
+    "category": "cross_document_multihop",
+    "question": "What caused incident INC-8841 at Meridian Payments, which security control from Horizon Health's policy was bypassed, and what downstream impact did it have on Helios Logistics?",
+    "reference": "INC-8841 was a 42-minute TLS certificate expiration outage at Meridian Payments (PayGate's settlement partner) affecting Orion's Bengaluru region; retries without exponential backoff saturated PostgreSQL connection pools. An unmonitored intermediate certificate bypassed VaultGuard's automated 90-day rotation check required by Horizon Health's policy. Delayed PaymentAuthorized events caused temporary fulfillment holds in the Helios Logistics Dispatch Adapter.",
+    "expected_sources": [
+      "GraphMind Sample 8 - Meridian Post-Incident Review.pdf",
+      "GraphMind Sample 4 - Horizon Security Policy.pdf",
+      "GraphMind Sample 5 - Helios Logistics Blueprint.pdf"
+    ]
+  },
+  {
+    "id": "cross_02_paygate_sla_to_incident_owners",
+    "category": "cross_document_multihop",
+    "question": "If PayGate authorization latency exceeds 3 seconds in Bengaluru, which team opens a P1 ticket in ServiceHub, what happened when that occurred on 14 September 2026, and who owns the post-incident action item to update the vendor SLA review?",
+    "reference": "Orion's FinTech Engineering team led by Mei Tan opens a Priority 1 ticket in ServiceHub. On 14 September 2026 (INC-8841), latency exceeded 3 seconds with a 28% error rate at 10:12 IST, PulseWatch automatically opened the P1 alert in ServiceHub at 10:14 IST, and Noah Williams served as incident commander. Daniel Brooks (BluePeak) owns the action item to update the vendor SLA review with Meridian uptime data by 15 October 2026.",
+    "expected_sources": [
+      "GraphMind Sample 7 - Apex Vendor SLA Dossier.pdf",
+      "GraphMind Sample 8 - Meridian Post-Incident Review.pdf"
+    ]
+  },
+  {
+    "id": "cross_03_governance_and_atlas_roles",
+    "category": "cross_document_multihop",
+    "question": "Which Data Governance Lead connects Project Atlas (Northstar Analytics), Horizon Health's security policy, and Vertex Labs' data standard, and what rule do all three enforce regarding source-document provenance or deletion?",
+    "reference": "Elena García connects all three: she leads data governance for Project Atlas at Northstar Analytics, approves Horizon Health's Cloud Security & Compliance Policy, and partners with Rohan Kapoor and Priya Nair on Vertex Labs' Data Platform & Governance Standard. All require source-document provenance (evidence snippets and chunk identifiers) for AI-extracted facts, and both Project Atlas and Vertex Labs require that deleting a source document removes or invalidates graph facts supported only by that document.",
+    "expected_sources": [
+      "GraphMind_Sample_1_Project_Atlas.pdf",
+      "GraphMind Sample 4 - Horizon Security Policy.pdf",
+      "GraphMind Sample 6 - Vertex Data Governance.pdf"
+    ]
+  }
+]

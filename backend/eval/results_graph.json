@@ -1,0 +1,245 @@
+{
+  "retrieval_mode": "graph",
+  "top_k": 5,
+  "num_samples": 9,
+  "summary_averages": {
+    "faithfulness": 0.8333,
+    "answer_relevancy": null,
+    "llm_context_precision_with_reference": 0.4551,
+    "context_recall": 0.3333,
+    "context_entity_recall": 0.6,
+    "factual_correctness(mode=f1)": 1.0
+  },
+  "citation_and_graph_grounding_counts": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+  },
+  "samples": [
+    {
+      "id": "atlas_01_leadership_multihop",
+      "category": "multi_hop",
+      "question": "Who manages the team that builds language-model services used by Project Atlas, and who is the Atlas technical lead working with that team?",
+      "reference": "Priya Nair manages the Applied AI team, which builds language-model services used by Project Atlas. Ravi Kumar is the Atlas technical lead who works with the Applied AI team.",
+      "expected_sources": [
+        "GraphMind_Sample_1_Project_Atlas.pdf"
+      ],
+      "answer": "Based on the provided documents and knowledge graph facts:\n\n* **Manager of the team that builds language-model services:** The Applied AI team builds the language-model services used by Project Atlas, and this team is managed by **Priya Nair** (GraphMind_Sample_1_Project_Atlas.pdf).\n* **Atlas technical lead working with that team:** **Ravi Kumar** is the Atlas technical lead who works with the Applied AI team (GraphMind_Sample_1_Project_Atlas.pdf).",
+      "actual_sources": [],
+      "num_citations": 0,
+      "num_graph_facts": 20,
+      "scores": {
+        "faithfulness": 0.6667,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": 0.1047,
+        "context_recall": 0.5,
+        "context_entity_recall": 0.6,
+        "factual_correctness(mode=f1)": 1.0
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 21h48m37.977485859s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '78517s'}]}}"
+      }
+    },
+    {
+      "id": "atlas_02_dependencies",
+      "category": "dependencies",
+      "question": "What does the Atlas API depend on, and which Python libraries does the Document Worker depend on?",
+      "reference": "The Atlas API depends on the Document Worker, Entity Extraction Service, and Graph Store. The Document Worker depends on PyMuPDF and python-docx to extract text from PDF and DOCX files.",
+      "expected_sources": [
+        "GraphMind_Sample_1_Project_Atlas.pdf"
+      ],
+      "answer": "Based on the provided documents and knowledge graph facts:\n\n* **Atlas API Dependencies:** The Atlas API depends on the Document Worker, Entity Extraction Service, and Graph Store (*GraphMind_Sample_1_Project_Atlas.pdf*).\n* **Document Worker Python Libraries:** The Document Worker depends on **PyMuPDF** and **python-docx** (*GraphMind_Sample_1_Project_Atlas.pdf*).",
+      "actual_sources": [],
+      "num_citations": 0,
+      "num_graph_facts": 25,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": 0.8056,
+        "context_recall": 0.5,
+        "context_entity_recall": null,
+        "factual_correctness(mode=f1)": null
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 21h48m3.612080139s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '78483s'}]}}"
+      }
+    },
+    {
+      "id": "atlas_03_governance_deletion",
+      "category": "constraints",
+      "question": "What are the document classification levels in Project Atlas, and what must happen when a source document is deleted?",
+      "reference": "Documents in Project Atlas are classified as Public, Internal, or Confidential. When a source document is deleted, graph facts that are supported only by that document must also be removed or invalidated.",
+      "expected_sources": [
+        "GraphMind_Sample_1_Project_Atlas.pdf"
+      ],
+      "answer": "Based on the provided Knowledge Graph facts and Document Excerpts, the context does not contain information about the document classification levels in Project Atlas, nor does it state what must happen when a source document is deleted. Therefore, I cannot answer this question using the provided sources.",
+      "actual_sources": [],
+      "num_citations": 0,
+      "num_graph_facts": 20,
+      "scores": {
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": null,
+        "context_recall": 0.0,
+        "context_entity_recall": null,
+        "factual_correctness(mode=f1)": null
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 21h47m28.757684421s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '78448s'}]}}"
+      }
+    },
+    {
+      "id": "support_01_escalation_p1_p2",
+      "category": "procedures",
+      "question": "How do Priority 1 and Priority 2 escalation procedures differ at BluePeak Services?",
+      "reference": "For Priority 1 incidents affecting a critical customer-facing service, the Support Desk immediately notifies Noah Williams and the on-call Cloud Reliability engineer, and the incident commander coordinates recovery. For Priority 2 incidents affecting a limited service area, the Support Desk assigns the ticket to the appropriate resolver group and monitors progress; if unresolved, Amira Shah escalates it to Daniel Brooks.",
+      "expected_sources": [
+        "GraphMind_Sample_2_Support_Operations.pdf"
+      ],
+      "answer": "Based on the provided Knowledge Graph facts and Document Excerpts, the context does not contain enough information to answer how Priority 1 and Priority 2 escalation procedures differ at BluePeak Services.",
+      "actual_sources": [],
+      "num_citations": 0,
+      "num_graph_facts": 19,
+      "scores": {
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": null,
+        "context_recall": null,
+        "context_entity_recall": null,
+        "factual_correctness(mode=f1)": null
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 21h46m54.178179308s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '78414s'}]}}"
+      }
+    },
+    {
+      "id": "support_02_tools_maintenance",
+      "category": "multi_hop",
+      "question": "Which team maintains ServiceHub, which team maintains PulseWatch, and how does NotifyNow generate customer status updates?",
+      "reference": "ServiceHub is maintained by the Business Applications team and PulseWatch is maintained by the Cloud Reliability team. NotifyNow sends customer-facing status updates based on approved incident notes from ServiceHub.",
+      "expected_sources": [
+        "GraphMind_Sample_2_Support_Operations.pdf"
+      ],
+      "answer": "Based on the provided Knowledge Graph facts and document excerpts:\n\n* **Team that maintains ServiceHub:** The Business Applications team maintains ServiceHub (*GraphMind_Sample_2_Support_Operations.pdf*).\n* **Team that maintains PulseWatch:** The Cloud Reliability team maintains PulseWatch (*GraphMind_Sample_2_Support_Operations.pdf*).\n* **How NotifyNow generates customer status updates:** NotifyNow generates and sends customer status updates based on approved incident notes from ServiceHub (*GraphMind_Sample_2_Support_Operations.pdf*).",
+      "actual_sources": [],
+      "num_citations": 0,
+      "num_graph_facts": 25,
+      "scores": {
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": null,
+        "context_recall": null,
+        "context_entity_recall": null,
+        "factual_correctness(mode=f1)": null
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 21h46m19.550467966s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '78379s'}]}}"
+      }
+    },
+    {
+      "id": "support_03_training",
+      "category": "ownership",
+      "question": "Who trains new Support Desk analysts on ServiceHub, and who trains Customer Success associates on NotifyNow?",
+      "reference": "Amira Shah trains new Support Desk analysts on ServiceHub, and Sofia Martin trains Customer Success associates on the NotifyNow communication workflow.",
+      "expected_sources": [
+        "GraphMind_Sample_2_Support_Operations.pdf"
+      ],
+      "answer": "Based on the provided documents:\n\n* **Support Desk analysts** are trained on ServiceHub by **Amira Shah** (*GraphMind_Sample_2_Support_Operations.pdf*).\n* **Customer Success associates** learn the NotifyNow communication workflow from **Sofia Martin** (*GraphMind_Sample_2_Support_Operations.pdf*).",
+      "actual_sources": [],
+      "num_citations": 0,
+      "num_graph_facts": 25,
+      "scores": {
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": null,
+        "context_recall": null,
+        "context_entity_recall": null,
+        "factual_correctness(mode=f1)": null
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 21h45m44.755815901s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '78344s'}]}}"
+      }
+    },
+    {
+      "id": "orion_01_event_flow",
+      "category": "multi_hop",
+      "question": "In the Orion Retail Modernization architecture, what event does the Order Service publish to EventBridge, which service consumes it, and what events can that service publish next?",
+      "reference": "The Order Service publishes OrderCreated events to EventBridge. The Inventory Service consumes OrderCreated events and publishes either InventoryReserved or InventoryUnavailable events.",
+      "expected_sources": [
+        "GraphMind_Sample_3_Orion_Modernization.pdf"
+      ],
+      "answer": "Based on the provided Knowledge Graph facts and Document Excerpts:\n\n* **Event Published by the Order Service:** The Order Service publishes `OrderCreated` events to EventBridge (`GraphMind_Sample_3_Orion_Modernization.pdf`).\n* **Consuming Service & Next Events:** The provided context does not contain information about which service consumes the `OrderCreated` event or what events that service can publish next.",
+      "actual_sources": [],
+      "num_citations": 0,
+      "num_graph_facts": 6,
+      "scores": {
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": null,
+        "context_recall": null,
+        "context_entity_recall": null,
+        "factual_correctness(mode=f1)": null
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 21h45m9.800589642s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '78309s'}]}}"
+      }
+    },
+    {
+      "id": "orion_02_data_and_team_ownership",
+      "category": "multi_hop",
+      "question": "Which database and cache does the Inventory Service use, and who manages the team that owns the Inventory Service?",
+      "reference": "The Inventory Service uses PostgreSQL as its operational database and Redis to cache frequently requested stock availability. It is owned by the Supply Chain Engineering team, which is managed by Oliver Grant.",
+      "expected_sources": [
+        "GraphMind_Sample_3_Orion_Modernization.pdf"
+      ],
+      "answer": "Based on the provided context:\n\n* **Database:** The Inventory Service uses **PostgreSQL** (Hop 1, `GraphMind_Sample_3_Orion_Modernization.pdf`).\n* **Cache:** The Inventory Service uses **Redis** to cache frequently requested stock availability (Hop 1, `GraphMind_Sample_3_Orion_Modernization.pdf`).\n* **Team Management:** The Inventory Service is owned by the Supply Chain Engineering team, which is managed by **Oliver Grant** (Multi-hop connection: Inventory Service is owned by Supply Chain Engineering, which is managed by Oliver Grant; `GraphMind_Sample_3_Orion_Modernization.pdf`).",
+      "actual_sources": [],
+      "num_citations": 0,
+      "num_graph_facts": 6,
+      "scores": {
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": null,
+        "context_recall": null,
+        "context_entity_recall": null,
+        "factual_correctness(mode=f1)": null
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 21h44m34.517251846s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '78274s'}]}}"
+      }
+    },
+    {
+      "id": "orion_03_security_and_rollout",
+      "category": "constraints",
+      "question": "What security constraints apply to raw card numbers and payment authorization in Orion, and which region is covered by the first production rollout?",
+      "reference": "The Payment Service must not store raw card numbers and raw card numbers must never be written to application logs. It must use a provider transaction reference to prevent duplicate authorization. The first production rollout covers the Bengaluru distribution region, followed by Pune and Hyderabad after the initial reliability review.",
+      "expected_sources": [
+        "GraphMind_Sample_3_Orion_Modernization.pdf"
+      ],
+      "answer": "Based on the provided context, the document mentions that Marcus Reed works at Orion Retail Group as the program architect (*GraphMind_Sample_3_Orion_Modernization.pdf*), but the provided excerpts do not contain information regarding security constraints for raw card numbers and payment authorization, nor do they specify the region covered by the first production rollout. Therefore, I cannot answer this question using the provided context.",
+      "actual_sources": [],
+      "num_citations": 0,
+      "num_graph_facts": 1,
+      "scores": {
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": null,
+        "context_recall": null,
+        "context_entity_recall": null,
+        "factual_correctness(mode=f1)": null
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 21h44m0.753136692s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '78240s'}]}}"
+      }
+    }
+  ]
+}

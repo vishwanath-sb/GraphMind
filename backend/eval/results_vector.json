@@ -1,0 +1,266 @@
+{
+  "retrieval_mode": "vector",
+  "top_k": 5,
+  "num_samples": 9,
+  "summary_averages": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9185,
+    "llm_context_precision_with_reference": 0.7037,
+    "context_recall": 1.0,
+    "context_entity_recall": 0.8944,
+    "factual_correctness(mode=f1)": 0.8922
+  },
+  "citation_and_graph_grounding_counts": {
+    "pass": 0,
+    "partial": 0,
+    "fail": 0
+  },
+  "samples": [
+    {
+      "id": "atlas_01_leadership_multihop",
+      "category": "multi_hop",
+      "question": "Who manages the team that builds language-model services used by Project Atlas, and who is the Atlas technical lead working with that team?",
+      "reference": "Priya Nair manages the Applied AI team, which builds language-model services used by Project Atlas. Ravi Kumar is the Atlas technical lead who works with the Applied AI team.",
+      "expected_sources": [
+        "GraphMind_Sample_1_Project_Atlas.pdf"
+      ],
+      "answer": "Based on the provided documents:\n\n* **Manager of the Applied AI team:** Priya Nair manages the Applied AI team, which builds the language-model services used by Project Atlas (*GraphMind_Sample_1_Project_Atlas.pdf*, page 1, chunk 1).\n* **Atlas technical lead working with that team:** Ravi Kumar is the Atlas technical lead who works with the Applied AI team (*GraphMind_Sample_1_Project_Atlas.pdf*, page 1, chunk 1).",
+      "actual_sources": [
+        "GraphMind_Sample_1_Project_Atlas.pdf"
+      ],
+      "num_citations": 5,
+      "num_graph_facts": 0,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": 0.5,
+        "context_recall": 1.0,
+        "context_entity_recall": 0.75,
+        "factual_correctness(mode=f1)": 1.0
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (INVALID_ARGUMENT): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Multiple candidates is not enabled for this model', 'status': 'INVALID_ARGUMENT'}}"
+      }
+    },
+    {
+      "id": "atlas_02_dependencies",
+      "category": "dependencies",
+      "question": "What does the Atlas API depend on, and which Python libraries does the Document Worker depend on?",
+      "reference": "The Atlas API depends on the Document Worker, Entity Extraction Service, and Graph Store. The Document Worker depends on PyMuPDF and python-docx to extract text from PDF and DOCX files.",
+      "expected_sources": [
+        "GraphMind_Sample_1_Project_Atlas.pdf"
+      ],
+      "answer": "Based on the provided document (`GraphMind_Sample_1_Project_Atlas.pdf`, pages 1\u20132):\n\n* **Atlas API Dependencies:** The Atlas API depends on the Document Worker, Entity Extraction Service, and Graph Store (page 1, chunks 2 & 3).\n* **Document Worker Python Libraries:** The Document Worker depends on **PyMuPDF** and **python-docx** (page 1, chunks 2 & 3).",
+      "actual_sources": [
+        "GraphMind_Sample_1_Project_Atlas.pdf"
+      ],
+      "num_citations": 5,
+      "num_graph_facts": 0,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9185,
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0,
+        "context_entity_recall": 1.0,
+        "factual_correctness(mode=f1)": 0.8
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (INVALID_ARGUMENT): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Multiple candidates is not enabled for this model', 'status': 'INVALID_ARGUMENT'}}"
+      }
+    },
+    {
+      "id": "atlas_03_governance_deletion",
+      "category": "constraints",
+      "question": "What are the document classification levels in Project Atlas, and what must happen when a source document is deleted?",
+      "reference": "Documents in Project Atlas are classified as Public, Internal, or Confidential. When a source document is deleted, graph facts that are supported only by that document must also be removed or invalidated.",
+      "expected_sources": [
+        "GraphMind_Sample_1_Project_Atlas.pdf"
+      ],
+      "answer": "Based on the provided document (*GraphMind_Sample_1_Project_Atlas.pdf*):\n\n* **Document Classification Levels:** Documents in Project Atlas are classified as **Public**, **Internal**, or **Confidential** (page 1, chunk 3). Confidential documents may only be processed by users in approved groups (page 1, chunk 3).\n* **Source Document Deletion:** Deleting a source document **must also remove or invalidate graph facts that are supported only by that document** (page 2, chunk 4).",
+      "actual_sources": [
+        "GraphMind_Sample_1_Project_Atlas.pdf"
+      ],
+      "num_citations": 5,
+      "num_graph_facts": 0,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": 0.0,
+        "context_recall": 1.0,
+        "context_entity_recall": 1.0,
+        "factual_correctness(mode=f1)": 0.8
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (INVALID_ARGUMENT): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Multiple candidates is not enabled for this model', 'status': 'INVALID_ARGUMENT'}}"
+      }
+    },
+    {
+      "id": "support_01_escalation_p1_p2",
+      "category": "procedures",
+      "question": "How do Priority 1 and Priority 2 escalation procedures differ at BluePeak Services?",
+      "reference": "For Priority 1 incidents affecting a critical customer-facing service, the Support Desk immediately notifies Noah Williams and the on-call Cloud Reliability engineer, and the incident commander coordinates recovery. For Priority 2 incidents affecting a limited service area, the Support Desk assigns the ticket to the appropriate resolver group and monitors progress; if unresolved, Amira Shah escalates it to Daniel Brooks.",
+      "expected_sources": [
+        "GraphMind_Sample_2_Support_Operations.pdf"
+      ],
+      "answer": "Based on the provided document, Priority 1 and Priority 2 escalation procedures at BluePeak Services differ in their severity, initial notification, and escalation paths:\n\n* **Priority 1 Incidents:** These affect a critical customer-facing service. The Support Desk immediately notifies Noah Williams and the on-call Cloud Reliability engineer, and an incident commander coordinates the investigation and recovery. (*GraphMind_Sample_2_Support_Operations.pdf, page 1*)\n* **Priority 2 Incidents:** These affect a limited service area. The Support Desk assigns the ticket to the appropriate resolver group and monitors progress. If the issue remains unresolved, Amira Shah escalates it to Daniel Brooks. (*GraphMind_Sample_2_Support_Operations.pdf, page 1*)",
+      "actual_sources": [
+        "GraphMind_Sample_2_Support_Operations.pdf"
+      ],
+      "num_citations": 5,
+      "num_graph_facts": 0,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": 0.5,
+        "context_recall": 1.0,
+        "context_entity_recall": 1.0,
+        "factual_correctness(mode=f1)": 0.83
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (INVALID_ARGUMENT): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Multiple candidates is not enabled for this model', 'status': 'INVALID_ARGUMENT'}}"
+      }
+    },
+    {
+      "id": "support_02_tools_maintenance",
+      "category": "multi_hop",
+      "question": "Which team maintains ServiceHub, which team maintains PulseWatch, and how does NotifyNow generate customer status updates?",
+      "reference": "ServiceHub is maintained by the Business Applications team and PulseWatch is maintained by the Cloud Reliability team. NotifyNow sends customer-facing status updates based on approved incident notes from ServiceHub.",
+      "expected_sources": [
+        "GraphMind_Sample_2_Support_Operations.pdf"
+      ],
+      "answer": "Based on the provided documents:\n\n* **Team that maintains ServiceHub:** The Business Applications team (`GraphMind_Sample_2_Support_Operations.pdf`, page 1).\n* **Team that maintains PulseWatch:** The Cloud Reliability team (`GraphMind_Sample_2_Support_Operations.pdf`, page 1).\n* **How NotifyNow generates customer status updates:** NotifyNow sends status updates based on approved incident notes from ServiceHub (`GraphMind_Sample_2_Support_Operations.pdf`, page 1).",
+      "actual_sources": [
+        "GraphMind_Sample_2_Support_Operations.pdf",
+        "GraphMind_Sample_3_Orion_Modernization.pdf"
+      ],
+      "num_citations": 5,
+      "num_graph_facts": 0,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": 0.3333,
+        "context_recall": 1.0,
+        "context_entity_recall": 1.0,
+        "factual_correctness(mode=f1)": 1.0
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (INVALID_ARGUMENT): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Multiple candidates is not enabled for this model', 'status': 'INVALID_ARGUMENT'}}"
+      }
+    },
+    {
+      "id": "support_03_training",
+      "category": "ownership",
+      "question": "Who trains new Support Desk analysts on ServiceHub, and who trains Customer Success associates on NotifyNow?",
+      "reference": "Amira Shah trains new Support Desk analysts on ServiceHub, and Sofia Martin trains Customer Success associates on the NotifyNow communication workflow.",
+      "expected_sources": [
+        "GraphMind_Sample_2_Support_Operations.pdf"
+      ],
+      "answer": "Based on the provided documents:\n\n* **New Support Desk analysts** complete ServiceHub training with **Amira Shah** (*GraphMind_Sample_2_Support_Operations.pdf*, page 1, chunk 3).\n* **Customer Success associates** learn the NotifyNow communication workflow from **Sofia Martin** (*GraphMind_Sample_2_Support_Operations.pdf*, page 1, chunk 3).",
+      "actual_sources": [
+        "GraphMind_Sample_2_Support_Operations.pdf",
+        "GraphMind_Sample_3_Orion_Modernization.pdf"
+      ],
+      "num_citations": 5,
+      "num_graph_facts": 0,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0,
+        "context_entity_recall": 1.0,
+        "factual_correctness(mode=f1)": 1.0
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (INVALID_ARGUMENT): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Multiple candidates is not enabled for this model', 'status': 'INVALID_ARGUMENT'}}"
+      }
+    },
+    {
+      "id": "orion_01_event_flow",
+      "category": "multi_hop",
+      "question": "In the Orion Retail Modernization architecture, what event does the Order Service publish to EventBridge, which service consumes it, and what events can that service publish next?",
+      "reference": "The Order Service publishes OrderCreated events to EventBridge. The Inventory Service consumes OrderCreated events and publishes either InventoryReserved or InventoryUnavailable events.",
+      "expected_sources": [
+        "GraphMind_Sample_3_Orion_Modernization.pdf"
+      ],
+      "answer": "Based on the provided document (`GraphMind_Sample_3_Orion_Modernization.pdf`, page 1), here are the details regarding the event workflow:\n\n* **Event published by the Order Service:** The Order Service publishes **`OrderCreated`** events to the EventBridge message broker.\n* **Consuming Service:** The **Inventory Service** consumes the `OrderCreated` events.\n* **Next events published by that service:** After consuming the event, the Inventory Service can publish either **`InventoryReserved`** or **`InventoryUnavailable`** events.",
+      "actual_sources": [
+        "GraphMind_Sample_3_Orion_Modernization.pdf"
+      ],
+      "num_citations": 5,
+      "num_graph_facts": 0,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0,
+        "context_entity_recall": 0.5,
+        "factual_correctness(mode=f1)": 1.0
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (INVALID_ARGUMENT): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Multiple candidates is not enabled for this model', 'status': 'INVALID_ARGUMENT'}}"
+      }
+    },
+    {
+      "id": "orion_02_data_and_team_ownership",
+      "category": "multi_hop",
+      "question": "Which database and cache does the Inventory Service use, and who manages the team that owns the Inventory Service?",
+      "reference": "The Inventory Service uses PostgreSQL as its operational database and Redis to cache frequently requested stock availability. It is owned by the Supply Chain Engineering team, which is managed by Oliver Grant.",
+      "expected_sources": [
+        "GraphMind_Sample_3_Orion_Modernization.pdf"
+      ],
+      "answer": "Based on the provided documents:\n\n* **Database:** The Inventory Service uses **PostgreSQL** (*GraphMind_Sample_3_Orion_Modernization.pdf, page 1*).\n* **Cache:** The Inventory Service uses **Redis** to cache frequently requested stock availability (*GraphMind_Sample_3_Orion_Modernization.pdf, page 1*).\n* **Team Management:** The Inventory Service is owned by the Supply Chain Engineering team, which is managed by **Oliver Grant** (*GraphMind_Sample_3_Orion_Modernization.pdf, page 1*).",
+      "actual_sources": [
+        "GraphMind_Sample_1_Project_Atlas.pdf",
+        "GraphMind_Sample_3_Orion_Modernization.pdf"
+      ],
+      "num_citations": 5,
+      "num_graph_facts": 0,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0,
+        "context_entity_recall": 0.8,
+        "factual_correctness(mode=f1)": 1.0
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (INVALID_ARGUMENT): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Multiple candidates is not enabled for this model', 'status': 'INVALID_ARGUMENT'}}"
+      }
+    },
+    {
+      "id": "orion_03_security_and_rollout",
+      "category": "constraints",
+      "question": "What security constraints apply to raw card numbers and payment authorization in Orion, and which region is covered by the first production rollout?",
+      "reference": "The Payment Service must not store raw card numbers and raw card numbers must never be written to application logs. It must use a provider transaction reference to prevent duplicate authorization. The first production rollout covers the Bengaluru distribution region, followed by Pune and Hyderabad after the initial reliability review.",
+      "expected_sources": [
+        "GraphMind_Sample_3_Orion_Modernization.pdf"
+      ],
+      "answer": "Based on the provided documents, the security and operational constraints regarding raw card numbers and payment authorization, as well as the details for the first production rollout, are as follows:\n\n* **Security Constraints for Raw Card Numbers & Payment Authorization:**\n  * Payment data must comply with the organization's payment security policy (*GraphMind_Sample_3_Orion_Modernization.pdf, page 2*).\n  * Raw card numbers must **never** be written to application logs (*GraphMind_Sample_3_Orion_Modernization.pdf, page 2*).\n  * The Payment Service stores payment transaction references in PostgreSQL and **does not store** raw card numbers (*GraphMind_Sample_3_Orion_Modernization.pdf, page 1*).\n  * For payment authorization, the Payment Service must use a provider transaction reference (via the PayGate provider) to prevent duplicate authorization (*GraphMind_Sample_3_Orion_Modernization.pdf, page 1*).\n\n* **First Production Rollout Region:**\n  * The first production rollout will cover the **Bengaluru** distribution region (*GraphMind_Sample_3_Orion_Modernization.pdf, page 2*).",
+      "actual_sources": [
+        "GraphMind_Sample_3_Orion_Modernization.pdf"
+      ],
+      "num_citations": 5,
+      "num_graph_facts": 0,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": null,
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0,
+        "context_entity_recall": 1.0,
+        "factual_correctness(mode=f1)": 0.6
+      },
+      "citation_and_graph_grounding": {
+        "value": "error",
+        "reason": "Error calling model 'gemini-3.5-flash-lite' (INVALID_ARGUMENT): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Multiple candidates is not enabled for this model', 'status': 'INVALID_ARGUMENT'}}"
+      }
+    }
+  ]
+}

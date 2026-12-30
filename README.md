@@ -78,6 +78,41 @@ Stop and remove volumes (wipes database and uploads):
 docker compose down -v
 ```
 
+## Evaluation Results (Ragas)
+
+To verify that **Hybrid GraphRAG** improves answer quality over single-mode retrieval, we evaluated all three modes live against **8 PDFs** stored in Neo4j using **6 multi-hop / cross-document questions** (`top_k=3`) and the [Ragas](https://docs.ragas.io/) evaluation framework.
+
+![GraphMind Ragas Evaluation Comparison](docs/screenshots/ragas-evaluation-comparison.png)
+
+### Summary Comparison
+
+| Metric | What It Measures (Simple) | **Hybrid GraphRAG** | Vector-only RAG | Graph-only |
+|---|---|---:|---:|---:|
+| **Faithfulness** | Stays faithful to retrieved facts (no hallucinations) | **90.5%** | 83.0% | 85.0% |
+| **Entity Recall** | Finds the key people, systems, and terms needed | **69.6%** | 63.5% | 57.1% |
+| **Factual Correctness (F1)** | Matches the expected reference answer accurately | **60.5%** | 56.3% | 43.2% |
+| **Citation Pass Rate** | Claims are grounded with accurate source citations | **6/6 (100%)** | 4/6 (66.7%) | 2/6 (33.3%) |
+
+**Simple takeaway:** **Hybrid GraphRAG wins on every metric.** Compared to Vector-only RAG, it scored **+7.5%** higher Faithfulness, **+6.1%** higher Entity Recall, **+4.2%** higher Factual Correctness, and passed **all 6/6** citation checks.
+
+### Example: Connecting Facts Across 3 Documents
+For the question linking incident **`INC-8841`** (`Sample 8`) → the bypassed **Horizon Health** security control (`Sample 4`) → downstream impact on **Helios Logistics** (`Sample 5`):
+
+| Mode | Factual Correctness | Entity Recall | Citation Check |
+|---|---:|---:|---|
+| **Hybrid GraphRAG** | **50%** | **82%** | **Pass** |
+| Vector-only RAG | 20% | 62% | Fail |
+| Graph-only | 0% | 36% | Pass |
+
+### Run the Evaluation Yourself
+Full datasets, scripts, and JSON reports live in [`backend/eval/`](backend/eval/).
+
+```powershell
+docker compose run --rm -v "${PWD}/backend/eval:/app/eval" backend python -m eval.run_ragas_eval --dataset /app/eval/golden_dataset_6q.json --mode hybrid --top-k 3 --fast --output /app/eval/results_6q_hybrid.json
+docker compose run --rm -v "${PWD}/backend/eval:/app/eval" backend python -m eval.run_ragas_eval --dataset /app/eval/golden_dataset_6q.json --mode vector --top-k 3 --fast --output /app/eval/results_6q_vector.json
+docker compose run --rm -v "${PWD}/backend/eval:/app/eval" backend python -m eval.run_ragas_eval --dataset /app/eval/golden_dataset_6q.json --mode graph --top-k 3 --fast --output /app/eval/results_6q_graph.json
+```
+
 ## Running Tests
 
 Backend (unit, API, fusion, and retrieval mode evaluation):
